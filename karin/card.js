@@ -304,7 +304,7 @@ noButton.addEventListener("click", event => {
   if (event.detail && performance.now() - lastMove < 480) return
   resetNo()
   declined = !declined
-  promptText.data = declined ? "That's okay." : "Do you love me?"
+  promptText.data = declined ? "Whyy😭." : "Do you love me?"
   openButton.hidden = declined
   noButton.textContent = declined ? "Back" : "No"
 })
