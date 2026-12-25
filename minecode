@@ -1,0 +1,1396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Toploardgg — Minecraft Server</title>
+
+  <!-- SEO -->
+  <meta name="description" content="Toploardgg — a Minecraft survival server. Join at 176.105.206.143:25565 for an epic community experience." />
+  <meta name="keywords" content="Minecraft server, Toploardgg, survival, multiplayer, 176.105.206.143" />
+  <meta name="author" content="Toploardgg" />
+  <meta name="robots" content="index, follow" />
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Toploardgg — Minecraft Server" />
+  <meta property="og:description" content="Join the Toploardgg Minecraft server. 176.105.206.143:25565" />
+  <meta property="og:type" content="website" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Toploardgg — Minecraft Server" />
+  <meta name="twitter:description" content="Join Toploardgg at 176.105.206.143:25565" />
+
+  <!-- Security -->
+  <meta http-equiv="X-Content-Type-Options" content="nosniff" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self' 'unsafe-inline' fonts.googleapis.com fonts.gstatic.com api.mcsrvstat.us; img-src 'self' data: api.mcsrvstat.us;" />
+
+  <!-- Favicon -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%231c1c1e'/><rect x='8' y='8' width='16' height='16' fill='%23fff' rx='2'/><rect x='11' y='11' width='4' height='4' fill='%231c1c1e'/><rect x='17' y='11' width='4' height='4' fill='%231c1c1e'/><rect x='12' y='19' width='8' height='2' fill='%231c1c1e'/></svg>" />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,700&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet" />
+
+  <style>
+    /* =========================================================
+       DESIGN TOKENS
+    ========================================================= */
+    :root {
+      --bg:           #f5f5f7;
+      --bg-card:      #ffffff;
+      --bg-elevated:  #ffffff;
+      --bg-subtle:    #e8e8ed;
+      --text:         #1d1d1f;
+      --text-2:       #6e6e73;
+      --text-3:       #aeaeb2;
+      --border:       rgba(0,0,0,0.08);
+      --border-med:   rgba(0,0,0,0.13);
+      --shadow-sm:    0 1px 3px rgba(0,0,0,0.07), 0 1px 2px rgba(0,0,0,0.04);
+      --shadow-md:    0 4px 16px rgba(0,0,0,0.07), 0 1px 4px rgba(0,0,0,0.04);
+      --shadow-lg:    0 12px 40px rgba(0,0,0,0.09), 0 4px 12px rgba(0,0,0,0.05);
+      --shadow-xl:    0 24px 64px rgba(0,0,0,0.11), 0 8px 24px rgba(0,0,0,0.06);
+      --green:        #34c759;
+      --red:          #ff3b30;
+      --radius-sm:    10px;
+      --radius-md:    16px;
+      --radius-lg:    20px;
+      --radius-xl:    28px;
+      --nav-bg:       rgba(245,245,247,0.80);
+      --nav-blur:     blur(24px) saturate(1.8);
+      --transition:   0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    [data-theme="dark"] {
+      --bg:           #000000;
+      --bg-card:      #1c1c1e;
+      --bg-elevated:  #2c2c2e;
+      --bg-subtle:    #3a3a3c;
+      --text:         #f5f5f7;
+      --text-2:       #aeaeb2;
+      --text-3:       #636366;
+      --border:       rgba(255,255,255,0.07);
+      --border-med:   rgba(255,255,255,0.12);
+      --shadow-sm:    0 1px 3px rgba(0,0,0,0.5);
+      --shadow-md:    0 4px 16px rgba(0,0,0,0.55);
+      --shadow-lg:    0 12px 40px rgba(0,0,0,0.65);
+      --shadow-xl:    0 24px 64px rgba(0,0,0,0.75);
+      --nav-bg:       rgba(0,0,0,0.75);
+    }
+
+    /* =========================================================
+       RESET
+    ========================================================= */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Figtree', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 17px;
+      line-height: 1.6;
+      transition: background var(--transition), color var(--transition);
+      overflow-x: hidden;
+    }
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; cursor: pointer; }
+    img { display: block; max-width: 100%; }
+
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: var(--bg-subtle); border-radius: 99px; }
+
+    /* =========================================================
+       UTILITY
+    ========================================================= */
+    .sr-only {
+      position: absolute; width: 1px; height: 1px;
+      padding: 0; margin: -1px; overflow: hidden;
+      clip: rect(0,0,0,0); white-space: nowrap; border: 0;
+    }
+    .container { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+
+    /* =========================================================
+       ANIMATIONS
+    ========================================================= */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to   { opacity: 1; }
+    }
+    @keyframes scaleIn {
+      from { opacity: 0; transform: scale(0.97); }
+      to   { opacity: 1; transform: scale(1); }
+    }
+    @keyframes pulseDot {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(52,199,89,0.5); }
+      50%       { box-shadow: 0 0 0 6px rgba(52,199,89,0); }
+    }
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    /* =========================================================
+       NAV
+    ========================================================= */
+    .nav {
+      position: fixed;
+      inset-block-start: 0;
+      inset-inline: 0;
+      z-index: 200;
+      background: var(--nav-bg);
+      backdrop-filter: var(--nav-blur);
+      -webkit-backdrop-filter: var(--nav-blur);
+      border-bottom: 1px solid var(--border);
+      transition: background var(--transition);
+    }
+
+    .nav__inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 52px;
+    }
+
+    .nav__logo {
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: -0.4px;
+      color: var(--text);
+      transition: opacity 0.2s;
+    }
+    .nav__logo:hover { opacity: 0.6; }
+
+    .nav__center {
+      display: flex;
+      align-items: center;
+      gap: 2px;
+    }
+
+    .nav__link {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-2);
+      padding: 6px 12px;
+      border-radius: 8px;
+      transition: background 0.2s, color 0.2s;
+    }
+    .nav__link:hover { background: var(--bg-subtle); color: var(--text); }
+
+    .nav__right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    /* Toggle switch */
+    .theme-switch {
+      position: relative;
+      width: 36px;
+      height: 20px;
+      background: var(--bg-subtle);
+      border-radius: 99px;
+      border: none;
+      cursor: pointer;
+      transition: background var(--transition);
+      flex-shrink: 0;
+    }
+    .theme-switch::after {
+      content: '';
+      position: absolute;
+      top: 2px; left: 2px;
+      width: 16px; height: 16px;
+      background: var(--bg-card);
+      border-radius: 50%;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+      transition: transform var(--transition);
+    }
+    [data-theme="dark"] .theme-switch::after { transform: translateX(16px); }
+
+    .nav__cta {
+      display: inline-flex;
+      align-items: center;
+      background: var(--text);
+      color: var(--bg);
+      font-size: 13px;
+      font-weight: 700;
+      padding: 7px 18px;
+      border-radius: 99px;
+      border: none;
+      transition: opacity 0.2s, transform 0.15s;
+    }
+    .nav__cta:hover { opacity: 0.82; transform: scale(1.02); }
+
+    /* Mobile hamburger */
+    .nav__hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      background: none;
+      border: none;
+      padding: 4px;
+    }
+    .nav__hamburger span {
+      display: block;
+      width: 22px; height: 2px;
+      background: var(--text);
+      border-radius: 2px;
+      transition: var(--transition);
+    }
+    .nav__mobile-panel {
+      display: none;
+      position: fixed;
+      top: 52px; left: 0; right: 0;
+      background: var(--nav-bg);
+      backdrop-filter: var(--nav-blur);
+      -webkit-backdrop-filter: var(--nav-blur);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 24px 20px;
+      z-index: 199;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .nav__mobile-panel.open { display: flex; }
+    .nav__mobile-panel .nav__link { display: block; padding: 10px 12px; }
+    .nav__mobile-panel .nav__cta { margin-top: 6px; width: fit-content; }
+
+    /* =========================================================
+       HERO
+    ========================================================= */
+    .hero {
+      padding-top: 148px;
+      padding-bottom: 100px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: -60% -40%;
+      background:
+        radial-gradient(ellipse 55% 45% at 15% 25%, rgba(160,160,185,0.14) 0%, transparent 65%),
+        radial-gradient(ellipse 45% 55% at 85% 75%, rgba(140,140,165,0.11) 0%, transparent 65%),
+        radial-gradient(ellipse 35% 50% at 55% 5%,  rgba(190,190,210,0.09) 0%, transparent 60%);
+      pointer-events: none;
+    }
+
+    [data-theme="dark"] .hero::before {
+      background:
+        radial-gradient(ellipse 55% 45% at 15% 25%, rgba(80,80,110,0.20) 0%, transparent 65%),
+        radial-gradient(ellipse 45% 55% at 85% 75%, rgba(60,60,90,0.16) 0%, transparent 65%),
+        radial-gradient(ellipse 35% 50% at 55% 5%,  rgba(100,100,130,0.13) 0%, transparent 60%);
+    }
+
+    .hero__pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-med);
+      border-radius: 99px;
+      padding: 6px 16px 6px 10px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-2);
+      margin-bottom: 36px;
+      box-shadow: var(--shadow-sm);
+      animation: fadeIn 0.6s ease both;
+    }
+    .hero__pill-dot {
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: var(--green);
+      animation: pulseDot 2.5s ease-in-out infinite;
+      flex-shrink: 0;
+    }
+
+    .hero__title {
+      font-size: clamp(44px, 8.5vw, 88px);
+      font-weight: 900;
+      letter-spacing: -2.5px;
+      line-height: 1.02;
+      color: var(--text);
+      margin-bottom: 24px;
+      animation: fadeUp 0.65s 0.08s ease both;
+    }
+    .hero__title em {
+      font-family: 'Instrument Serif', Georgia, serif;
+      font-style: italic;
+      font-weight: 400;
+      letter-spacing: -1px;
+    }
+
+    .hero__sub {
+      font-size: clamp(17px, 2.5vw, 21px);
+      color: var(--text-2);
+      font-weight: 400;
+      max-width: 520px;
+      margin: 0 auto 48px;
+      line-height: 1.55;
+      animation: fadeUp 0.65s 0.18s ease both;
+    }
+
+    .hero__actions {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      animation: fadeUp 0.65s 0.28s ease both;
+    }
+
+    /* =========================================================
+       BUTTONS
+    ========================================================= */
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--text);
+      color: var(--bg);
+      font-size: 15px;
+      font-weight: 700;
+      padding: 14px 28px;
+      border-radius: 99px;
+      border: none;
+      box-shadow: var(--shadow-md);
+      transition: opacity 0.2s, transform 0.15s;
+    }
+    .btn-primary:hover { opacity: 0.82; transform: scale(1.02); }
+    .btn-primary:active { transform: scale(0.98); }
+
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--bg-card);
+      color: var(--text);
+      font-size: 15px;
+      font-weight: 600;
+      padding: 14px 28px;
+      border-radius: 99px;
+      border: 1px solid var(--border-med);
+      box-shadow: var(--shadow-sm);
+      transition: background 0.2s, box-shadow 0.2s, transform 0.15s;
+    }
+    .btn-ghost:hover { background: var(--bg-subtle); box-shadow: var(--shadow-md); transform: scale(1.02); }
+    .btn-ghost:active { transform: scale(0.98); }
+
+    /* =========================================================
+       SECTION LAYOUT
+    ========================================================= */
+    .section { padding: 96px 0; }
+
+    .section-eyebrow {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+      color: var(--text-3);
+      margin-bottom: 10px;
+      display: block;
+    }
+    .section-title {
+      font-size: clamp(28px, 4vw, 46px);
+      font-weight: 800;
+      letter-spacing: -1.2px;
+      line-height: 1.08;
+      color: var(--text);
+      margin-bottom: 14px;
+    }
+    .section-sub {
+      font-size: 17px;
+      color: var(--text-2);
+      line-height: 1.6;
+      max-width: 480px;
+    }
+    .section-header { margin-bottom: 52px; }
+
+    /* =========================================================
+       STATUS
+    ========================================================= */
+    #status {
+      background: var(--bg-card);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .status-card {
+      background: var(--bg-card);
+      border-radius: var(--radius-xl);
+      border: 1px solid var(--border-med);
+      box-shadow: var(--shadow-xl);
+      overflow: hidden;
+      animation: scaleIn 0.5s 0.1s ease both;
+    }
+
+    /* Loading */
+    .status-loader {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 80px 32px;
+      gap: 18px;
+    }
+    .status-loader__spinner {
+      width: 28px; height: 28px;
+      border: 2.5px solid var(--bg-subtle);
+      border-top-color: var(--text-2);
+      border-radius: 50%;
+      animation: spin 0.75s linear infinite;
+    }
+    .status-loader p {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-2);
+    }
+
+    /* Status header bar */
+    .status-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 28px;
+      border-bottom: 1px solid var(--border);
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .status-indicator {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 6px 14px;
+      border-radius: 99px;
+    }
+    .status-indicator.is-online {
+      background: rgba(52,199,89,0.10);
+      color: #1c8a3a;
+    }
+    [data-theme="dark"] .status-indicator.is-online {
+      background: rgba(52,199,89,0.14);
+      color: #34c759;
+    }
+    .status-indicator.is-offline {
+      background: rgba(255,59,48,0.09);
+      color: #c0392b;
+    }
+    [data-theme="dark"] .status-indicator.is-offline {
+      background: rgba(255,59,48,0.14);
+      color: #ff3b30;
+    }
+    .status-dot {
+      width: 7px; height: 7px;
+      border-radius: 50%;
+      background: currentColor;
+      flex-shrink: 0;
+    }
+    .is-online .status-dot { animation: pulseDot 2.2s ease-in-out infinite; }
+
+    .status-motd {
+      flex: 1;
+      font-size: 15px;
+      font-style: italic;
+      font-family: 'Instrument Serif', Georgia, serif;
+      color: var(--text-2);
+      min-width: 0;
+    }
+
+    .refresh-btn {
+      background: var(--bg-subtle);
+      border: none;
+      border-radius: 8px;
+      padding: 7px 16px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-2);
+      transition: background 0.2s, color 0.2s;
+      flex-shrink: 0;
+    }
+    .refresh-btn:hover { background: var(--border-med); color: var(--text); }
+    .refresh-btn:disabled { opacity: 0.4; cursor: default; }
+
+    /* Stats grid */
+    .status-stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      border-bottom: 1px solid var(--border);
+    }
+    .stat-cell {
+      padding: 28px 24px;
+      border-right: 1px solid var(--border);
+    }
+    .stat-cell:last-child { border-right: none; }
+    .stat-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      color: var(--text-3);
+      margin-bottom: 10px;
+      display: block;
+    }
+    .stat-val {
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: -0.8px;
+      color: var(--text);
+      line-height: 1;
+    }
+    .stat-val.compact { font-size: 18px; letter-spacing: -0.3px; }
+    .stat-val .muted { font-size: 16px; color: var(--text-3); font-weight: 500; }
+
+    /* Players */
+    .status-players {
+      padding: 24px 28px;
+    }
+    .players-heading {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      color: var(--text-3);
+      margin-bottom: 14px;
+    }
+    .players-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .player-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: var(--bg-subtle);
+      border-radius: 99px;
+      padding: 5px 12px 5px 5px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-2);
+      animation: fadeIn 0.3s ease both;
+    }
+    .player-chip img {
+      width: 20px; height: 20px;
+      border-radius: 4px;
+      image-rendering: pixelated;
+    }
+    .player-chip__fallback {
+      width: 20px; height: 20px;
+      background: var(--border-med);
+      border-radius: 4px;
+      flex-shrink: 0;
+    }
+    .players-empty-note {
+      font-size: 14px;
+      color: var(--text-3);
+      font-weight: 500;
+    }
+
+    /* Error */
+    .status-error {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 80px 32px;
+      text-align: center;
+      gap: 10px;
+    }
+    .status-error__title {
+      font-size: 19px;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .status-error__desc {
+      font-size: 14px;
+      color: var(--text-2);
+      max-width: 320px;
+      line-height: 1.65;
+      margin-bottom: 6px;
+    }
+
+    /* =========================================================
+       FEATURES
+    ========================================================= */
+    #features { background: var(--bg); }
+
+    .features-bento {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      grid-template-rows: auto auto;
+      gap: 16px;
+    }
+
+    .f-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 30px 26px;
+      box-shadow: var(--shadow-sm);
+      transition: box-shadow var(--transition), transform var(--transition), border-color var(--transition);
+      animation: fadeUp 0.5s ease both;
+    }
+    .f-card:hover {
+      box-shadow: var(--shadow-lg);
+      transform: translateY(-3px);
+      border-color: var(--border-med);
+    }
+    .f-card--span2 { grid-column: span 2; }
+
+    .f-icon {
+      width: 46px; height: 46px;
+      border-radius: 12px;
+      background: var(--bg-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      margin-bottom: 18px;
+      flex-shrink: 0;
+    }
+    .f-name {
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: -0.3px;
+      color: var(--text);
+      margin-bottom: 7px;
+    }
+    .f-desc {
+      font-size: 15px;
+      color: var(--text-2);
+      line-height: 1.65;
+    }
+
+    /* =========================================================
+       HOW TO JOIN
+    ========================================================= */
+    #join {
+      background: var(--bg-card);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .join-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 72px;
+      align-items: start;
+    }
+
+    /* Steps */
+    .steps {
+      display: flex;
+      flex-direction: column;
+    }
+    .step {
+      display: flex;
+      gap: 20px;
+      padding: 22px 0;
+      border-bottom: 1px solid var(--border);
+      animation: fadeUp 0.5s ease both;
+    }
+    .step:first-child { padding-top: 0; }
+    .step:last-child  { border-bottom: none; padding-bottom: 0; }
+
+    .step__num {
+      flex-shrink: 0;
+      width: 30px; height: 30px;
+      border-radius: 50%;
+      background: var(--bg-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--text-2);
+    }
+    .step__title {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 4px;
+      letter-spacing: -0.2px;
+    }
+    .step__desc {
+      font-size: 15px;
+      color: var(--text-2);
+      line-height: 1.65;
+    }
+
+    /* Connect card (right) */
+    .connect-card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-med);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow-xl);
+      overflow: hidden;
+      position: sticky;
+      top: 68px;
+    }
+
+    /* macOS-style titlebar */
+    .cc-titlebar {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--border);
+      background: var(--bg-subtle);
+    }
+    .cc-dot {
+      width: 12px; height: 12px;
+      border-radius: 50%;
+    }
+    .cc-dot:nth-child(1) { background: #ff5f57; }
+    .cc-dot:nth-child(2) { background: #febc2e; }
+    .cc-dot:nth-child(3) { background: #28c840; }
+
+    .cc-body { padding: 26px 24px 28px; }
+
+    .cc-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      color: var(--text-3);
+      margin-bottom: 8px;
+      display: block;
+    }
+    .cc-ip {
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      color: var(--text);
+      margin-bottom: 18px;
+      word-break: break-all;
+    }
+    .cc-btns {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 26px;
+    }
+    .copy-btn {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 16px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-2);
+      cursor: pointer;
+      transition: background 0.18s, color 0.18s, border-color 0.18s;
+    }
+    .copy-btn:hover { background: var(--text); color: var(--bg); border-color: var(--text); }
+    .copy-btn.copied {
+      background: rgba(52,199,89,0.10);
+      color: #1c8a3a;
+      border-color: rgba(52,199,89,0.25);
+    }
+    [data-theme="dark"] .copy-btn.copied { color: #34c759; }
+
+    .cc-divider {
+      height: 1px;
+      background: var(--border);
+      margin-bottom: 20px;
+    }
+    .cc-meta { display: flex; flex-direction: column; gap: 0; }
+    .cc-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 11px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .cc-row:last-child { border-bottom: none; }
+    .cc-row-k { font-size: 14px; color: var(--text-2); font-weight: 500; }
+    .cc-row-v { font-size: 14px; color: var(--text); font-weight: 700; }
+
+    /* =========================================================
+       FOOTER
+    ========================================================= */
+    footer {
+      background: var(--bg-card);
+      border-top: 1px solid var(--border);
+      padding: 52px 0 32px;
+    }
+
+    .footer-top {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      gap: 56px;
+      padding-bottom: 40px;
+      margin-bottom: 32px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .footer-brand-name {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--text);
+      letter-spacing: -0.3px;
+      margin-bottom: 10px;
+      display: block;
+    }
+    .footer-brand-text {
+      font-size: 14px;
+      color: var(--text-2);
+      line-height: 1.7;
+      max-width: 280px;
+    }
+
+    .footer-col-title {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: var(--text-3);
+      margin-bottom: 14px;
+    }
+    .footer-links {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .footer-links a {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-2);
+      transition: color 0.18s;
+    }
+    .footer-links a:hover { color: var(--text); }
+
+    .footer-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .footer-copy { font-size: 13px; color: var(--text-3); font-weight: 500; }
+    .footer-ip {
+      font-size: 13px; font-weight: 600;
+      color: var(--text-2);
+      background: var(--bg-subtle);
+      padding: 4px 12px;
+      border-radius: 6px;
+    }
+
+    /* =========================================================
+       RESPONSIVE
+    ========================================================= */
+    @media (max-width: 960px) {
+      .status-stats { grid-template-columns: repeat(2, 1fr); }
+      .stat-cell:nth-child(2) { border-right: none; }
+      .stat-cell:nth-child(3),
+      .stat-cell:nth-child(4) { border-top: 1px solid var(--border); }
+      .stat-cell:nth-child(4) { border-right: none; }
+
+      .features-bento { grid-template-columns: repeat(2, 1fr); }
+      .f-card--span2 { grid-column: span 2; }
+    }
+
+    @media (max-width: 720px) {
+      .join-grid { grid-template-columns: 1fr; gap: 40px; }
+      .connect-card { position: static; }
+      .footer-top { grid-template-columns: 1fr 1fr; gap: 32px; }
+    }
+
+    @media (max-width: 600px) {
+      .nav__center, .nav__right { display: none; }
+      .nav__hamburger { display: flex; }
+      .nav__mobile-shown { display: flex !important; }
+
+      .hero { padding-top: 106px; padding-bottom: 68px; }
+      .hero__title { letter-spacing: -1.5px; }
+
+      .features-bento { grid-template-columns: 1fr; }
+      .f-card--span2 { grid-column: span 1; }
+
+      .status-stats { grid-template-columns: repeat(2, 1fr); }
+
+      .footer-top { grid-template-columns: 1fr; }
+      .footer-bottom { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+
+<body data-theme="light">
+
+  <!-- ═══════════════ NAV ═══════════════ -->
+  <nav class="nav" role="navigation" aria-label="Main navigation">
+    <div class="container nav__inner">
+      <a href="#" class="nav__logo" aria-label="Toploardgg home">Toploardgg</a>
+
+      <div class="nav__center" role="list" aria-label="Navigation links">
+        <a href="#status"   class="nav__link" role="listitem">Status</a>
+        <a href="#features" class="nav__link" role="listitem">Features</a>
+        <a href="#join"     class="nav__link" role="listitem">Join</a>
+      </div>
+
+      <div class="nav__right">
+        <button class="theme-switch" id="theme-toggle" aria-label="Toggle dark / light mode"></button>
+        <a href="#join" class="nav__cta">Play Now</a>
+      </div>
+
+      <!-- Mobile toggle (visible only on small screens via JS class) -->
+      <div style="display:none; align-items:center; gap:10px;" id="nav-mobile-controls">
+        <button class="theme-switch" id="theme-toggle-mob" aria-label="Toggle dark / light mode"></button>
+        <button class="nav__hamburger" id="hamburger" aria-label="Toggle navigation menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Mobile flyout -->
+  <div class="nav__mobile-panel" id="mobile-panel" role="menu">
+    <a href="#status"   class="nav__link" role="menuitem">Status</a>
+    <a href="#features" class="nav__link" role="menuitem">Features</a>
+    <a href="#join"     class="nav__link" role="menuitem">Join</a>
+    <a href="#join"     class="nav__cta"  role="menuitem">Play Now</a>
+  </div>
+
+  <main>
+
+    <!-- ═══════════════ HERO ═══════════════ -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container" style="position:relative;z-index:1;">
+
+        <div class="hero__pill" id="hero-pill">
+          <span class="hero__pill-dot" aria-hidden="true"></span>
+          Minecraft Java Server
+        </div>
+
+        <h1 class="hero__title" id="hero-title">
+          Your World.<br><em>Your Rules.</em>
+        </h1>
+
+        <p class="hero__sub">
+          Toploardgg is a community-driven survival server built for players who value real gameplay over shortcuts. No pay-to-win. Just Minecraft.
+        </p>
+
+        <div class="hero__actions">
+          <a href="#join"   class="btn-primary">How to Join</a>
+          <a href="#status" class="btn-ghost">Server Status</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════ STATUS ═══════════════ -->
+    <section id="status" class="section" aria-labelledby="status-title">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Real-time</span>
+          <h2 class="section-title" id="status-title">Server Status</h2>
+          <p class="section-sub">Live data directly from the server, fetched on demand.</p>
+        </div>
+
+        <div class="status-card" id="status-panel" role="region" aria-label="Server status" aria-live="polite">
+          <div class="status-loader" id="initial-loader">
+            <div class="status-loader__spinner" aria-hidden="true"></div>
+            <p>Connecting to server&hellip;</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════ FEATURES ═══════════════ -->
+    <section id="features" class="section" aria-labelledby="features-title">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">What we offer</span>
+          <h2 class="section-title" id="features-title">Built for real players.</h2>
+          <p class="section-sub">A well-maintained server with only the features that actually matter.</p>
+        </div>
+
+        <div class="features-bento">
+          <div class="f-card f-card--span2" style="animation-delay:.04s">
+            <div class="f-icon" aria-hidden="true">&#127758;</div>
+            <p class="f-name">Survival World</p>
+            <p class="f-desc">A persistent, ever-expanding world where your builds and progression carry real weight. No resets without a community vote. What you build is yours to keep.</p>
+          </div>
+
+          <div class="f-card" style="animation-delay:.08s">
+            <div class="f-icon" aria-hidden="true">&#128205;</div>
+            <p class="f-name">Land Claim</p>
+            <p class="f-desc">Simple, reliable grief protection so you can focus on building, not worrying.</p>
+          </div>
+
+          <div class="f-card" style="animation-delay:.12s">
+            <div class="f-icon" aria-hidden="true">&#127381;</div>
+            <p class="f-name">Economy</p>
+            <p class="f-desc">Player-driven market. Trade items, set up shops, and grow your wealth through skill.</p>
+          </div>
+
+          <div class="f-card" style="animation-delay:.16s">
+            <div class="f-icon" aria-hidden="true">&#9876;&#65039;</div>
+            <p class="f-name">PvP Arenas</p>
+            <p class="f-desc">Dedicated combat zones to test your skills without risking your survival gear.</p>
+          </div>
+
+          <div class="f-card" style="animation-delay:.20s">
+            <div class="f-icon" aria-hidden="true">&#127881;</div>
+            <p class="f-name">Seasonal Events</p>
+            <p class="f-desc">Build contests, community challenges and special modes with unique rewards.</p>
+          </div>
+
+          <div class="f-card" style="animation-delay:.24s">
+            <div class="f-icon" aria-hidden="true">&#128312;</div>
+            <p class="f-name">Live Map</p>
+            <p class="f-desc">Dynmap browser view. Explore the world and plan your next build from any device.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════ HOW TO JOIN ═══════════════ -->
+    <section id="join" class="section" aria-labelledby="join-title">
+      <div class="container">
+        <div class="join-grid">
+
+          <!-- Left: steps -->
+          <div>
+            <div class="section-header" style="margin-bottom:36px;">
+              <span class="section-eyebrow">Get started</span>
+              <h2 class="section-title" id="join-title">Join in<br>four steps.</h2>
+            </div>
+
+            <ol class="steps" aria-label="Steps to join the Minecraft server">
+              <li class="step" style="animation-delay:.04s">
+                <span class="step__num" aria-hidden="true">1</span>
+                <div>
+                  <p class="step__title">Launch Minecraft Java Edition</p>
+                  <p class="step__desc">Open the Minecraft Java launcher and sign in with your Microsoft or Mojang account.</p>
+                </div>
+              </li>
+              <li class="step" style="animation-delay:.09s">
+                <span class="step__num" aria-hidden="true">2</span>
+                <div>
+                  <p class="step__title">Go to Multiplayer</p>
+                  <p class="step__desc">From the main menu click "Multiplayer", then "Add Server" at the bottom of the list.</p>
+                </div>
+              </li>
+              <li class="step" style="animation-delay:.14s">
+                <span class="step__num" aria-hidden="true">3</span>
+                <div>
+                  <p class="step__title">Enter the server address</p>
+                  <p class="step__desc">Paste the IP address from the card on the right into the Server Address field, then click Done.</p>
+                </div>
+              </li>
+              <li class="step" style="animation-delay:.19s">
+                <span class="step__num" aria-hidden="true">4</span>
+                <div>
+                  <p class="step__title">Select and connect</p>
+                  <p class="step__desc">Select Toploardgg from your server list and click Join Server. Welcome to the community.</p>
+                </div>
+              </li>
+            </ol>
+          </div>
+
+          <!-- Right: connect card -->
+          <div>
+            <div class="connect-card" role="region" aria-label="Server connection details">
+              <div class="cc-titlebar" aria-hidden="true">
+                <span class="cc-dot"></span>
+                <span class="cc-dot"></span>
+                <span class="cc-dot"></span>
+              </div>
+
+              <div class="cc-body">
+                <span class="cc-label">Server Address</span>
+                <div class="cc-ip" id="cc-ip">176.105.206.143:25565</div>
+
+                <div class="cc-btns">
+                  <button class="copy-btn" id="copy-ip-btn" aria-label="Copy server IP to clipboard">Copy IP</button>
+                  <button class="copy-btn" id="copy-port-btn" aria-label="Copy port to clipboard">Copy Port</button>
+                </div>
+
+                <div class="cc-divider"></div>
+
+                <div class="cc-meta">
+                  <div class="cc-row">
+                    <span class="cc-row-k">Port</span>
+                    <span class="cc-row-v">25565</span>
+                  </div>
+                  <div class="cc-row">
+                    <span class="cc-row-k">Version</span>
+                    <span class="cc-row-v" id="version-join">Java Edition</span>
+                  </div>
+                  <div class="cc-row">
+                    <span class="cc-row-k">Mode</span>
+                    <span class="cc-row-v">Survival</span>
+                  </div>
+                  <div class="cc-row">
+                    <span class="cc-row-k">Status</span>
+                    <span class="cc-row-v" id="join-status-val">Checking...</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ═══════════════ FOOTER ═══════════════ -->
+  <footer role="contentinfo">
+    <div class="container">
+      <div class="footer-top">
+        <div>
+          <span class="footer-brand-name">Toploardgg</span>
+          <p class="footer-brand-text">A community-driven Minecraft survival server. No pay-to-win, no bloat. Just genuine gameplay and good people.</p>
+        </div>
+
+        <nav aria-label="Footer site navigation">
+          <p class="footer-col-title">Navigate</p>
+          <ul class="footer-links" role="list">
+            <li><a href="#status">Status</a></li>
+            <li><a href="#features">Features</a></li>
+            <li><a href="#join">How to Join</a></li>
+          </ul>
+        </nav>
+
+        <div>
+          <p class="footer-col-title">Community</p>
+          <ul class="footer-links" role="list">
+            <li><a href="#" aria-label="Discord (coming soon)">Discord</a></li>
+            <li><a href="#" aria-label="Twitter (coming soon)">Twitter</a></li>
+            <li><a href="#" aria-label="Reddit (coming soon)">Reddit</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p class="footer-copy">&copy; <span id="copy-year"></span> Toploardgg. All rights reserved.</p>
+        <span class="footer-ip" aria-label="Server IP address">176.105.206.143:25565</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ═══════════════ SCRIPTS ═══════════════ -->
+  <script>
+    'use strict';
+
+    /* ── THEME ─────────────────────────────────────────── */
+    const body   = document.body;
+    const TKEY   = 'tplg-theme';
+    const themeToggles = [
+      document.getElementById('theme-toggle'),
+      document.getElementById('theme-toggle-mob')
+    ];
+
+    function applyTheme(t) {
+      body.setAttribute('data-theme', t);
+      localStorage.setItem(TKEY, t);
+    }
+    applyTheme(localStorage.getItem(TKEY) || 'light');
+    themeToggles.forEach(btn => btn && btn.addEventListener('click', () => {
+      applyTheme(body.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+    }));
+
+    /* ── RESPONSIVE NAV ────────────────────────────────── */
+    const navMobileControls = document.getElementById('nav-mobile-controls');
+    const navCenter         = document.querySelector('.nav__center');
+    const navRight          = document.querySelector('.nav__right');
+    const mobilePanel       = document.getElementById('mobile-panel');
+    const hamburger         = document.getElementById('hamburger');
+
+    function handleResize() {
+      const mobile = window.innerWidth <= 600;
+      navMobileControls.style.display = mobile ? 'flex' : 'none';
+      if (navCenter) navCenter.style.display = mobile ? 'none' : 'flex';
+      if (navRight)  navRight.style.display  = mobile ? 'none' : 'flex';
+      if (!mobile) { mobilePanel.classList.remove('open'); }
+    }
+    handleResize();
+    window.addEventListener('resize', handleResize);
+
+    hamburger && hamburger.addEventListener('click', () => {
+      const open = mobilePanel.classList.toggle('open');
+      hamburger.setAttribute('aria-expanded', String(open));
+    });
+
+    mobilePanel.querySelectorAll('a').forEach(a => {
+      a.addEventListener('click', () => {
+        mobilePanel.classList.remove('open');
+        hamburger && hamburger.setAttribute('aria-expanded', 'false');
+      });
+    });
+
+    /* ── FOOTER YEAR ───────────────────────────────────── */
+    document.getElementById('copy-year').textContent = new Date().getFullYear();
+
+    /* ── COPY BUTTONS ──────────────────────────────────── */
+    function copyText(text, btn) {
+      const orig = btn.textContent;
+      const done = () => {
+        btn.textContent = 'Copied!';
+        btn.classList.add('copied');
+        setTimeout(() => { btn.textContent = orig; btn.classList.remove('copied'); }, 2000);
+      };
+      navigator.clipboard
+        ? navigator.clipboard.writeText(text).then(done).catch(done)
+        : (() => {
+            const t = Object.assign(document.createElement('textarea'), {
+              value: text, style: 'position:fixed;opacity:0'
+            });
+            document.body.appendChild(t); t.select();
+            document.execCommand('copy'); document.body.removeChild(t); done();
+          })();
+    }
+
+    document.getElementById('copy-ip-btn').addEventListener('click', function() {
+      copyText('176.105.206.143:25565', this);
+    });
+    document.getElementById('copy-port-btn').addEventListener('click', function() {
+      copyText('25565', this);
+    });
+
+    /* ── SERVER STATUS ─────────────────────────────────── */
+    const API   = 'https://api.mcsrvstat.us/3/176.105.206.143:25565';
+    const panel = document.getElementById('status-panel');
+
+    function sanitize(str) {
+      if (!str) return '';
+      const el = document.createElement('div');
+      el.textContent = str;
+      return el.innerHTML;
+    }
+
+    function cleanMotd(raw) {
+      if (!raw) return '';
+      if (Array.isArray(raw)) raw = raw.join(' ');
+      return raw.replace(/§[0-9a-fklmnor]/gi, '').trim();
+    }
+
+    function renderStatus(data) {
+      const online = !!(data && data.online);
+      const pl     = online ? (data.players || {}) : {};
+      const count  = pl.online !== undefined ? pl.online : '—';
+      const max    = pl.max    !== undefined ? pl.max    : '—';
+      const ver    = online && data.version ? sanitize(data.version) : '—';
+      const ping   = online && data.debug && data.debug.ping ? data.debug.ping + ' ms' : '—';
+      const world  = online && data.map ? sanitize(data.map) : '—';
+      const motdRaw = online && data.motd && data.motd.clean ? data.motd.clean : '';
+      const motd   = sanitize(cleanMotd(motdRaw) || 'Toploardgg Minecraft Server');
+      const list   = (online && pl.list) ? pl.list : [];
+
+      // Update join card
+      const vj = document.getElementById('version-join');
+      if (vj && ver !== '—') vj.textContent = ver;
+      const jsv = document.getElementById('join-status-val');
+      if (jsv) jsv.textContent = online ? 'Online' : 'Offline';
+
+      // Build players HTML
+      let playersSection = '';
+      if (online) {
+        let inner = '';
+        if (list.length > 0) {
+          inner = list.map(p => {
+            const name = sanitize(typeof p === 'object' ? (p.name || 'Unknown') : String(p));
+            return `<span class="player-chip">
+              <img src="https://api.mcsrvstat.us/icon/${encodeURIComponent(name.replace(/&amp;/g,'&'))}"
+                   alt="" aria-hidden="true" width="20" height="20"
+                   onerror="this.style.display='none'">
+              ${name}
+            </span>`;
+          }).join('');
+        } else {
+          inner = `<span class="players-empty-note">${count > 0 ? 'Player list is hidden by the server.' : 'No players online right now.'}</span>`;
+        }
+
+        playersSection = `
+          <div class="status-players">
+            <p class="players-heading">${list.length > 0 ? `Players online &mdash; ${list.length}` : 'Online players'}</p>
+            <div class="players-wrap">${inner}</div>
+          </div>`;
+      }
+
+      panel.innerHTML = `
+        <div class="status-bar">
+          <span class="status-indicator ${online ? 'is-online' : 'is-offline'}"
+                role="status" aria-label="Server is ${online ? 'online' : 'offline'}">
+            <span class="status-dot" aria-hidden="true"></span>
+            ${online ? 'Online' : 'Offline'}
+          </span>
+          <p class="status-motd" aria-label="Message of the day">${motd}</p>
+          <button class="refresh-btn" id="refresh-btn" aria-label="Refresh server status">Refresh</button>
+        </div>
+
+        <div class="status-stats" role="list" aria-label="Server statistics">
+          <div class="stat-cell" role="listitem">
+            <span class="stat-label">Players</span>
+            <span class="stat-val">${count}<span class="muted"> / ${max}</span></span>
+          </div>
+          <div class="stat-cell" role="listitem">
+            <span class="stat-label">Version</span>
+            <span class="stat-val compact">${ver}</span>
+          </div>
+          <div class="stat-cell" role="listitem">
+            <span class="stat-label">Ping</span>
+            <span class="stat-val">${ping}</span>
+          </div>
+          <div class="stat-cell" role="listitem">
+            <span class="stat-label">World</span>
+            <span class="stat-val compact">${world}</span>
+          </div>
+        </div>
+
+        ${playersSection}
+      `;
+
+      document.getElementById('refresh-btn').addEventListener('click', function() {
+        this.disabled = true;
+        this.textContent = 'Refreshing…';
+        panel.innerHTML = `<div class="status-loader"><div class="status-loader__spinner"></div><p>Connecting to server&hellip;</p></div>`;
+        fetchStatus();
+      });
+    }
+
+    function renderError() {
+      panel.innerHTML = `
+        <div class="status-error" role="alert">
+          <p class="status-error__title">Unable to reach server</p>
+          <p class="status-error__desc">Could not fetch the server status. Check your connection or try again in a moment.</p>
+          <button class="btn-ghost" id="retry-btn" style="font-size:14px;padding:10px 22px;" aria-label="Retry fetching server status">
+            Try again
+          </button>
+        </div>`;
+      document.getElementById('retry-btn').addEventListener('click', () => {
+        panel.innerHTML = `<div class="status-loader"><div class="status-loader__spinner"></div><p>Connecting to server&hellip;</p></div>`;
+        fetchStatus();
+      });
+    }
+
+    async function fetchStatus() {
+      try {
+        const ctrl = new AbortController();
+        const tid  = setTimeout(() => ctrl.abort(), 10000);
+        const res  = await fetch(API, { signal: ctrl.signal });
+        clearTimeout(tid);
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const data = await res.json();
+        renderStatus(data);
+      } catch {
+        renderError();
+      }
+    }
+
+    fetchStatus();
+  </script>
+
+</body>
+</html>
