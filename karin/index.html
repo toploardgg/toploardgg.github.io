@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#060506">
+  <meta name="color-scheme" content="dark">
+  <title>For Karin</title>
+  <link rel="icon" href="./assets/heart.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="./card.js"></script>
+</head>
+<body data-scene="loading">
+  <audio id="song" preload="auto" playsinline src="./assets/music.m4a"></audio>
+  <main>
+    <div class="sky" aria-hidden="true">
+      <canvas id="dust"></canvas>
+    </div>
+    <section class="cover" aria-label="For Karin" inert>
+      <div class="invitation">
+        <div class="letter" aria-hidden="true">
+          <img class="seal" src="./assets/heart.svg" alt="">
+          <i class="star"></i><i class="star"></i><i class="star"></i><i class="star"></i><i class="star"></i>
+        </div>
+        <h2 class="prompt">Do you love me?<span class="cursor" aria-hidden="true"></span></h2>
+        <div class="choices">
+          <button class="open" type="button">Yes</button>
+          <button class="no" type="button">No</button>
+        </div>
+      </div>
+    </section>
+    <section class="performance" aria-label="A song for Karin" inert>
+      <div class="window">
+        <div id="lines" aria-hidden="true"></div>
+      </div>
+      <div class="echo" aria-hidden="true">
+        <div class="trail"></div>
+        <div class="flare"></div>
+        <div class="focus"></div>
+      </div>
+      <div class="reader" aria-live="polite" aria-atomic="true"></div>
+      <button class="sound" type="button" aria-label="Pause">
+        <span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+      </button>
+    </section>
+    <section class="ending" inert>
+      <button class="replay" type="button" aria-label="Play again" title="Play again">
+        <img src="./assets/heart.svg" alt="">
+      </button>
+      <h1>I love you, Karin.</h1>
+      <p class="signature">Yours, Stas</p>
+    </section>
+    <p id="notice" role="status"></p>
+  </main>
+</body>
+</html>

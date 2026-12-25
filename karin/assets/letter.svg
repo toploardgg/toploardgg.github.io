@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 68 46" shape-rendering="crispEdges">
+  <defs>
+    <linearGradient id="paper" x2="0" y2="1">
+      <stop stop-color="#ffe9b7"/>
+      <stop offset="1" stop-color="#f2ad66"/>
+    </linearGradient>
+    <linearGradient id="back" x2="0" y2="1">
+      <stop stop-color="#ffe1a7"/>
+      <stop offset="1" stop-color="#ffc77e"/>
+    </linearGradient>
+    <linearGradient id="flap" x2="0" y2="1">
+      <stop stop-color="#fff8d9"/>
+      <stop offset="1" stop-color="#ffdc9c"/>
+    </linearGradient>
+    <clipPath id="inside"><path d="M2 2h64v40H2z"/></clipPath>
+    <g id="upper">
+      <path fill="#db8a48" d="M2 4h2v1h2v2h2v2h2v1h2v2h2v2h2v1h2v2h2v2h2v1h2v2h2v2h2v1h2v2h2v2h2v1V0H2Z"/>
+      <path fill="#a8532f" d="M2 1h2v1h2v2h2v2h2v1h2v2h2v2h2v1h2v2h2v2h2v1h2v2h2v2h2v1h2v2h2v2h2v1V0H2Z"/>
+      <path fill="#f7c079" d="M2 0h2v1h2v2h2v2h2v1h2v2h2v2h2v1h2v2h2v2h2v1h2v2h2v2h2v1h2v2h2v2h2v1V0H2Z"/>
+      <path fill="url(#flap)" d="M2 -1h2v1h2v2h2v2h2v1h2v2h2v2h2v1h2v2h2v2h2v1h2v2h2v2h2v1h2v2h2v2h2v1V-2H2Z"/>
+    </g>
+    <g id="lower">
+      <path fill="#bc6635" d="M2 41h2v-1h2v-2h2v-2h2v-2h2v-1h2v-2h2v-2h2v-2h2v-1h2v-2h2v-2h2v-2h2v-1h2v-2h2v-2h2v-2V44H2Z"/>
+      <path fill="#fff0c0" d="M2 42h2v-1h2v-2h2v-2h2v-2h2v-1h2v-2h2v-2h2v-2h2v-1h2v-2h2v-2h2v-2h2v-1h2v-2h2v-2h2v-2V44H2Z"/>
+      <path fill="url(#back)" d="M2 43h2v-1h2v-2h2v-2h2v-2h2v-1h2v-2h2v-2h2v-2h2v-1h2v-2h2v-2h2v-2h2v-1h2v-2h2v-2h2v-2V44H2Z"/>
+    </g>
+  </defs>
+  <path fill="#682c20" d="M3 0H65V1H67V3H68V43H67V45H65V46H3V45H1V43H0V3H1V1H3Z"/>
+  <path fill="#bc6435" d="M3 1H65V2H66V3H67V42H66V44H2V42H1V3H2V2H3Z"/>
+  <path fill="#ffdc8c" d="M3 1H65V2H66V3H67V41H65V42H3V41H1V3H2V2H3Z"/>
+  <g clip-path="url(#inside)">
+    <path fill="url(#paper)" d="M2 2H66V42H2Z"/>
+    <path fill="#fff1b9" d="M2 3h1v36H2zM65 3h1v36h-1z"/>
+    <use href="#lower"/>
+    <use href="#lower" transform="translate(68 0) scale(-1 1)"/>
+    <use href="#upper" y="2"/>
+    <use href="#upper" transform="translate(68 2) scale(-1 1)"/>
+    <path fill="#fffbe3" d="M3 2h62v1H3z"/>
+    <path fill="#f3aa62" d="M3 41h62v1H3z"/>
+    <path fill="#ffe3a3" d="M4 39h37v1H4zM47 39h7v1h-7zM57 39h3v1h-3z"/>
+    <path fill="#fff8d3" d="M9 6h11v1H9zM22 6h3v1h-3zM49 10h4v1h-4zM32 13h5v1h-5z"/>
+    <path fill="#ec9e59" opacity=".44" d="M4 14h1v5H4zM62 29h2v1h-2zM61 31h1v1h-1zM8 27h2v1H8zM12 25h1v1h-1zM15 36h5v1h-5zM12 36h1v1h-1zM52 34h3v1h-3zM56 35h1v1h-1zM44 36h2v1h-2z"/>
+  </g>
+</svg>
